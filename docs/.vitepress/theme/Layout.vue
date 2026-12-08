@@ -1,5 +1,8 @@
 <script setup>
 import DefaultTheme from 'vitepress/theme'
+import { useOutlineScroll } from './outline-scroll'
+
+useOutlineScroll()
 </script>
 
 <template>
