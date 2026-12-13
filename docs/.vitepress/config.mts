@@ -4,6 +4,7 @@ import { collectNotebook, createNotebookNavigation } from './note-index.mjs'
 import { mathCompatibility, mathOptions } from './math.mjs'
 import { renderNoteSearch } from './note-search.mjs'
 import { codeHighlight } from './code-highlight.mjs'
+import { hot100Topics } from './hot100.mjs'
 
 const notebook = collectNotebook(fileURLToPath(new URL('../notes/', import.meta.url)))
 const navigation = createNotebookNavigation(notebook)
@@ -21,7 +22,7 @@ export default defineConfig({
   ],
   markdown: {
     math: mathOptions,
-    config: md => md.use(mathCompatibility).use(codeHighlight),
+    config: md => md.use(mathCompatibility).use(codeHighlight).use(hot100Topics),
     lineNumbers: true,
     codeCopyButtonTitle: '复制代码'
   },
