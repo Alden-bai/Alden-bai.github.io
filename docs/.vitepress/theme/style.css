@@ -1,3 +1,5 @@
+@import './interview-review.css';
+
 :root {
   --vp-font-family-base: 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
   --vp-font-family-mono: 'Cascadia Code', Consolas, monospace;

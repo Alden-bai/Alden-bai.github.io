@@ -1,0 +1,149 @@
+.interview-review :is(.vp-doc, .VPDocOutlineItem) { font-synthesis: weight style; }
+
+/* Match VitePress's scroll offset when the browser follows a fragment directly. */
+.interview-review .vp-doc :is(h1, h2, h3, h4, h5, div[id]) { scroll-margin-top: 134px; }
+
+.interview-review .review-topics {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 16px;
+  margin: 22px 0 0;
+  padding: 12px;
+  border: 1px solid var(--nest-border);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.interview-review .review-topics a {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  color: var(--vp-c-text-1);
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.interview-review .review-topics span {
+  flex: 0 0 3.5em;
+  color: var(--vp-c-brand-1);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.interview-review .review-topics a::after {
+  content: '';
+  align-self: center;
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border: solid var(--vp-c-brand-1);
+  border-width: 0 1px 1px 0;
+  transform: rotate(-45deg);
+  opacity: .7;
+}
+
+.interview-review .review-topics a:is(:hover, :focus-visible) {
+  background: var(--vp-c-bg);
+  color: var(--vp-c-brand-1);
+}
+
+.interview-review .vp-doc h2 {
+  margin: 52px 0 0;
+  padding: 0 0 12px;
+  border: 0;
+  border-bottom: 1px solid var(--nest-border);
+  color: var(--vp-c-brand-1);
+  font-size: 23px;
+  line-height: 1.45;
+}
+
+.interview-review .vp-doc h2 .header-anchor { top: 0; }
+.interview-review .vp-doc h2 + h3 { margin-top: 24px; }
+
+.interview-review .vp-doc h3 {
+  margin: 40px 0 16px;
+  padding-left: 46px;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.interview-review .vp-doc h3 > strong:first-child {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 34px;
+  border-radius: 7px;
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+  font-size: 16px;
+  line-height: 29px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.interview-review .vp-doc h4 { margin: 24px 0 10px; font-size: 17px; line-height: 1.6; }
+.interview-review .vp-doc h5 { margin: 20px 0 8px; font-size: 16px; }
+.interview-review .vp-doc :is(p, ul, ol) { margin-block: 12px; }
+.interview-review .vp-doc li::marker { color: var(--vp-c-brand-1); }
+
+.interview-review .vp-doc :is(blockquote, .follow-up) {
+  margin-block: 22px 16px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--vp-c-brand-3);
+  border-radius: 0 8px 8px 0;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
+
+.interview-review .vp-doc blockquote p { margin: 0; font-size: 15px; }
+.interview-review .vp-doc .follow-up .header-anchor { top: 12px; }
+
+.interview-review .vp-doc mjx-container[display="true"] { padding-block: 4px; }
+.interview-review .vp-doc :not(pre) > code { overflow-wrap: anywhere; }
+.interview-review .vp-doc div[class*="language-"] { margin: 18px 0; border-radius: 8px; }
+.interview-review .vp-doc table { display: table; width: 100%; }
+.interview-review .vp-doc :is(th, td) { padding: 10px 14px; line-height: 1.7; }
+.interview-review .vp-doc th { color: var(--vp-c-text-1); background: var(--nest-blue-soft); }
+.interview-review .vp-doc td { vertical-align: top; text-wrap: pretty; }
+.interview-review .vp-doc td:first-child { min-width: 5.6em; }
+
+/* Keep the full question visible in both VitePress outlines. */
+.interview-review .VPDocOutlineItem .outline-link {
+  white-space: normal;
+  line-height: 1.55;
+  padding-block: 6px;
+}
+
+.interview-review .VPDocOutlineItem.root > li > .outline-link { font-weight: 600; }
+.interview-review .VPDocOutlineItem.root > li > .outline-link:not(.active, :hover) { color: var(--vp-c-text-1); }
+.interview-review .VPDocAsideOutline .nested { padding: 0 0 0 6px; }
+.interview-review .VPDocAsideOutline .nested .outline-link { font-size: 13px; padding-block: 5px; }
+.interview-review .VPDocOutlineItem.nested .outline-link {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  text-wrap: pretty;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 639px) {
+  .interview-review .review-topics {
+    grid-auto-flow: row;
+    grid-template: none / 1fr;
+    padding: 8px;
+  }
+  .interview-review .review-topics a { padding: 10px 8px; }
+  .interview-review .vp-doc h2 { margin-top: 38px; font-size: 20px; }
+  .interview-review .vp-doc h3 { margin-top: 32px; font-size: 18px; padding-left: 39px; }
+  .interview-review .vp-doc h3 > strong:first-child { width: 30px; line-height: 26px; font-size: 15px; }
+  .interview-review .vp-doc table { display: block; }
+  .interview-review .vp-doc :is(th, td) { padding: 8px; }
+  .interview-review .vp-doc th { white-space: nowrap; }
+  .interview-review .vp-doc td:first-child { min-width: 4.7em; }
+  .interview-review .vp-doc mjx-container[display="true"] { font-size: 90%; }
+}
