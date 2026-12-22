@@ -5,10 +5,8 @@
 
 .interview-review .review-topics {
   display: grid;
-  grid-auto-flow: column;
-  grid-template-rows: repeat(4, auto);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px 16px;
+  gap: 2px 12px;
   margin: 22px 0 0;
   padding: 12px;
   border: 1px solid var(--nest-border);
@@ -18,7 +16,7 @@
 
 .interview-review .review-topics a {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 12px;
   padding: 9px 12px;
   border-radius: 6px;
@@ -30,6 +28,7 @@
 
 .interview-review .review-topics span {
   flex: 0 0 3.5em;
+  white-space: nowrap;
   color: var(--vp-c-brand-1);
   font-size: 14px;
   font-weight: 600;
@@ -38,7 +37,7 @@
 
 .interview-review .review-topics a::after {
   content: '';
-  align-self: center;
+  flex-shrink: 0;
   width: 7px;
   height: 7px;
   margin-left: auto;
@@ -61,6 +60,7 @@
   color: var(--vp-c-brand-1);
   font-size: 23px;
   line-height: 1.45;
+  text-wrap: balance;
 }
 
 .interview-review .vp-doc h2 .header-anchor { top: 0; }
@@ -122,6 +122,7 @@
 
 .interview-review .VPDocOutlineItem.root > li > .outline-link { font-weight: 600; }
 .interview-review .VPDocOutlineItem.root > li > .outline-link:not(.active, :hover) { color: var(--vp-c-text-1); }
+.interview-review .VPDocOutlineItem .outline-link:is(.active, :hover) { color: var(--vp-c-brand-1); }
 .interview-review .VPDocAsideOutline .nested { padding: 0 0 0 6px; }
 .interview-review .VPDocAsideOutline .nested .outline-link { font-size: 13px; padding-block: 5px; }
 .interview-review .VPDocOutlineItem.nested .outline-link {
@@ -133,11 +134,26 @@
 
 @media (max-width: 639px) {
   .interview-review .review-topics {
-    grid-auto-flow: row;
-    grid-template: none / 1fr;
+    gap: 2px 6px;
     padding: 8px;
   }
-  .interview-review .review-topics a { padding: 10px 8px; }
+  .interview-review .review-topics a {
+    position: relative;
+    display: block;
+    padding: 7px clamp(4px, 2vw, 10px);
+    font-size: clamp(13px, 4vw, 15px);
+  }
+  .interview-review .review-topics span {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .interview-review .review-topics a::after {
+    position: absolute;
+    top: 12px;
+    right: 10px;
+  }
   .interview-review .vp-doc h2 { margin-top: 38px; font-size: 20px; }
   .interview-review .vp-doc h3 { margin-top: 32px; font-size: 18px; padding-left: 39px; }
   .interview-review .vp-doc h3 > strong:first-child { width: 30px; line-height: 26px; font-size: 15px; }
